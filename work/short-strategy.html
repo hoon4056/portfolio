@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단기 트레이딩, 이동훈</title>
+<meta name="description" content="매일 08:00·18:00 전 종목 스캔, E6 모의 북 종료·아카이브, 실돈 재량 북, data.isupmc.org 실사.">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="mast"><div class="wrap mast__in"><a class="brand" href="../index.html">이동훈<span class="brand__sub">DH</span></a><nav class="nav" aria-label="주요"><a href="../work.html" aria-current="page">작업</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><a class="nav__ext" href="https://github.com/hoon4056" rel="noopener">GitHub</a></nav></div></header>
+<main id="main">
+<div class="crumb wrap"><a href="../work.html"><svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="transform:rotate(180deg)"><path d="M6 3.5 10.5 8 6 12.5"/></svg>작업</a></div><header class="casehead wrap"><div class="casehead__top"><span class="casehead__no num">04</span></div><h1 class="casehead__title">단기 트레이딩</h1><p class="casehead__desc">매일 08:00과 18:00에 전 종목을 스캔해 3~15거래일 재량 매매를 기록한다. E6 모의 북은 2026·12·30에 종료해 아카이브했고, 데이터 플랫폼 실사와 검증 일지를 쌓는다.</p><dl class="factrow"><div><dt>분류</dt><dd>퀀트·투자</dd></div><div><dt>상태</dt><dd>운영 중, E6 모의 북 종료</dd></div><div><dt>기간</dt><dd>2026·12·12~</dd></div><div><dt>역할</dt><dd>스캔 설계·기록·검증 1인</dd></div></dl></header>
+<section class="wrap">
+  <div class="kpis">
+    <div class="kpi"><span class="kpi__v">종료</span><span class="kpi__l">E6 모의 북, 2026·12·30 아카이브</span></div>
+    <div class="kpi"><span class="kpi__v">2,495,760<small>원</small></span><span class="kpi__l">E6 최종 NAV, 모의</span></div>
+    <div class="kpi"><span class="kpi__v pos">+0.00%</span><span class="kpi__l">E6 누적 TWR, 0거래</span></div>
+    <div class="kpi"><span class="kpi__v">BOX 13주</span><span class="kpi__l">실돈 재량 북 보유</span></div>
+    <div class="kpi"><span class="kpi__v">422개</span><span class="kpi__l">data.isupmc.org 데이터셋 실사</span></div>
+    <div class="kpi"><span class="kpi__v">2건</span><span class="kpi__l">데이터 백테스트, 보류 1, 기각 1</span></div>
+  </div>
+
+  <figure class="casefig">
+    <img src="../assets/img/e6-dashboard.webp" width="720" height="914" alt="E6 스윙 북 공개 대시보드: 운용 종료, 아카이브, 평가금액 2,495,760원, 누적 +0.00%" loading="lazy" style="max-width:420px">
+    <figcaption>E6 공개 대시보드, 2026·12·30 종료, 아카이브. 게이트 닫힘, 전액 현금.</figcaption>
+  </figure>
+
+  <div class="casesplit">
+    <div class="block">
+      <h2>E6 모의 북, 종료</h2>
+      <dl class="spec"><div class="spec__row"><dt class="spec__k">기간</dt><dd class="spec__v">2026·12·13~2026·12·30</dd></div><div class="spec__row"><dt class="spec__k">원금</dt><dd class="spec__v">2,495,760원, M-STOCK 주문가능금액 기준</dd></div><div class="spec__row"><dt class="spec__k">국면 게이트</dt><dd class="spec__v">코스피 5,177.80 < MA200 6,477.58, 닫힘</dd></div><div class="spec__row"><dt class="spec__k">거래</dt><dd class="spec__v">0건, 보유 0종목, 전액 현금</dd></div><div class="spec__row"><dt class="spec__k">누적 TWR</dt><dd class="spec__v">+0.00%, 코스피 같은 기간 +2.24%</dd></div><div class="spec__row"><dt class="spec__k">검증</dt><dd class="spec__v">verify 6/6, 스냅샷 sha fb850e41</dd></div><div class="spec__row"><dt class="spec__k">실돈</dt><dd class="spec__v">미투입, 모의 기록만</dd></div></dl>
+    </div>
+    <div class="block">
+      <h2>실돈 재량 북</h2>
+      <dl class="spec"><div class="spec__row"><dt class="spec__k">스캔</dt><dd class="spec__v">매일 08:00, 18:00 KST, 전 종목</dd></div><div class="spec__row"><dt class="spec__k">원칙</dt><dd class="spec__v">개별주, 3~15거래일, 조건 없으면 전액 현금</dd></div><div class="spec__row"><dt class="spec__k">보유</dt><dd class="spec__v">BOX 13주, 평단 $45.1000, 손절 $42.85, 목표 $51.19</dd></div><div class="spec__row"><dt class="spec__k">청산</dt><dd class="spec__v">SPCX 7주, 2026·12·30, 실현 +10,247원 (+0.71%)</dd></div><div class="spec__row"><dt class="spec__k">평가</dt><dd class="spec__v">BOX 805,729원 (+3.30%), 12·31 미국 종가</dd></div><div class="spec__row"><dt class="spec__k">다음 스캔</dt><dd class="spec__v">2027·01·04 18:00 KST</dd></div></dl>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>데이터 플랫폼 실사, 2027·01·01</h2>
+    <table class="table">
+      <thead><tr><th>항목</th><th>내용</th><th>결과</th></tr></thead>
+      <tbody>
+        <tr><td class="t">대상</td><td>data.isupmc.org, 읽기 전용 DuckDB, 422개 데이터셋, 30여 테이블</td><td>실측</td></tr>
+        <tr><td class="t">사용량</td><td>659.3 MB → 710.6 MB, 1 GB 한도</td><td class="num">71.1%</td></tr>
+        <tr><td class="t">CFTC COT</td><td>GLD 과밀 숏 20일 +1.13%, 독립 7개 에피소드, p=0.13</td><td>보류</td></tr>
+        <tr><td class="t">FINRA 공매도</td><td>하위−상위 10% 스프레드 +0.06%/5일 (t=0.40), 비용 후 −0.34%</td><td>기각</td></tr>
+        <tr><td class="t">신선도 0~1일</td><td>한국 수출 10·20일 속보, FINRA 일별 공매도, 미 재무부 입찰, GDELT 한국어 뉴스</td><td>후보</td></tr>
+      </tbody>
+    </table>
+    <p class="workfoot">단기 3~15거래일의 독립 무기로 검증된 데이터셋은 아직 없다. 선행 체인 대부분은 월간, 시차 14일~수개월.</p>
+  </div>
+
+  <div class="links">
+    <div class="linkrow"><a href="https://hoon4056.github.io/equity-research-portfolio/" rel="noopener">E6 공개 대시보드, 종료 아카이브</a><span>hoon4056.github.io/equity-research-portfolio</span></div>
+  </div>
+  <nav class="pager" aria-label="이웃 작업"><a href="trading-lab.html"><span class="pager__k">이전</span><span class="pager__t">03 주식 매매기법 실험실</span></a><a class="pager--next" href="dongnejuju.html"><span class="pager__k">다음</span><span class="pager__t">05 동네주주</span></a></nav>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot__in"><span>© 2027 이동훈</span><span class="foot__stamp">기준일 2027·01·01 15:45 KST</span><nav class="foot__nav" aria-label="바닥글"><a href="../work.html">작업</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><a href="https://github.com/hoon4056" rel="noopener">GitHub</a></nav></div></footer>
+</body>
+</html>
