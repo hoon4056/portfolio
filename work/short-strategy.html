@@ -8,21 +8,23 @@
 <meta name="theme-color" content="#0a0b0c">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js");</script>
 <script defer src="../assets/js/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
-<header class="mast"><div class="wrap mast__in"><a class="brand" href="../index.html">이동훈<span class="brand__sub">DH</span></a><nav class="nav" aria-label="주요"><a href="../work.html" aria-current="page">작업</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><a class="nav__ext" href="https://github.com/hoon4056" rel="noopener">GitHub</a></nav></div></header>
+<div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
+<header class="mast"><div class="wrap mast__in"><a class="brand" href="../index.html">이동훈</a><nav class="nav" aria-label="주요" data-nav><a href="../index.html">홈</a><a href="../work.html" aria-current="page">작업</a><a href="../logs.html">기록</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><span class="nav__ind" aria-hidden="true"></span></nav></div></header>
 <main id="main">
 <div class="crumb wrap"><a href="../work.html"><svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="transform:rotate(180deg)"><path d="M6 3.5 10.5 8 6 12.5"/></svg>작업</a></div><header class="casehead wrap"><div class="casehead__top"><span class="casehead__no num">04</span></div><h1 class="casehead__title">단기 트레이딩</h1><p class="casehead__desc">매일 08:00과 18:00에 전 종목을 스캔해 3~15거래일 재량 매매를 기록한다. E6 모의 북은 2026·12·30에 종료해 아카이브했고, 데이터 플랫폼 실사와 검증 일지를 쌓는다.</p><dl class="factrow"><div><dt>분류</dt><dd>퀀트·투자</dd></div><div><dt>상태</dt><dd>운영 중, E6 모의 북 종료</dd></div><div><dt>기간</dt><dd>2026·12·12~</dd></div><div><dt>역할</dt><dd>스캔 설계·기록·검증 1인</dd></div></dl></header>
 <section class="wrap">
   <div class="kpis">
     <div class="kpi"><span class="kpi__v">종료</span><span class="kpi__l">E6 모의 북, 2026·12·30 아카이브</span></div>
-    <div class="kpi"><span class="kpi__v">2,495,760<small>원</small></span><span class="kpi__l">E6 최종 NAV, 모의</span></div>
-    <div class="kpi"><span class="kpi__v pos">+0.00%</span><span class="kpi__l">E6 누적 TWR, 0거래</span></div>
+    <div class="kpi"><span class="kpi__v" data-count>2,495,760<small>원</small></span><span class="kpi__l">E6 최종 NAV, 모의</span></div>
+    <div class="kpi"><span class="kpi__v pos" data-count>+0.00%</span><span class="kpi__l">E6 누적 TWR, 0거래</span></div>
     <div class="kpi"><span class="kpi__v">BOX 13주</span><span class="kpi__l">실돈 재량 북 보유</span></div>
-    <div class="kpi"><span class="kpi__v">422개</span><span class="kpi__l">data.isupmc.org 데이터셋 실사</span></div>
-    <div class="kpi"><span class="kpi__v">2건</span><span class="kpi__l">데이터 백테스트, 보류 1, 기각 1</span></div>
+    <div class="kpi"><span class="kpi__v" data-count>422개</span><span class="kpi__l">data.isupmc.org 데이터셋 실사</span></div>
+    <div class="kpi"><span class="kpi__v" data-count>2건</span><span class="kpi__l">데이터 백테스트, 보류 1, 기각 1</span></div>
   </div>
 
   <figure class="casefig">
@@ -62,6 +64,6 @@
   <nav class="pager" aria-label="이웃 작업"><a href="trading-lab.html"><span class="pager__k">이전</span><span class="pager__t">03 주식 매매기법 실험실</span></a><a class="pager--next" href="dongnejuju.html"><span class="pager__k">다음</span><span class="pager__t">05 동네주주</span></a></nav>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot__in"><span>© 2027 이동훈</span><span class="foot__stamp">기준일 2027·01·01 15:45 KST</span><nav class="foot__nav" aria-label="바닥글"><a href="../work.html">작업</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><a href="https://github.com/hoon4056" rel="noopener">GitHub</a></nav></div></footer>
+<footer class="foot"><div class="wrap foot__in"><span>© 2027 이동훈</span><span class="foot__stamp">기준일 2027·01·01 15:45 KST</span><nav class="foot__nav" aria-label="바닥글"><a href="../work.html">작업</a><a href="../logs.html">기록</a><a href="../about.html">소개</a><a href="../awards.html">수상</a><a href="https://github.com/hoon4056" rel="noopener">GitHub</a></nav></div></footer>
 </body>
 </html>

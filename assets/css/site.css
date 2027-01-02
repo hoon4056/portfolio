@@ -214,7 +214,7 @@ button {
 
 .nowrap { white-space: nowrap; }
 
-/* press feedback — 100ms, cancelled cleanly on drag (see site.js) */
+/* press feedback — 100ms brightness/opacity response, cancelled cleanly on drag (see site.js) */
 [data-press],
 .filter,
 .tlink,
@@ -222,11 +222,19 @@ button {
 .pager a,
 .linkrow a,
 .crumb a {
-  transition: transform 70ms var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition: background-color 100ms linear, opacity 100ms linear, color var(--t-fast) var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 .is-press {
-  transform: scale(0.97);
+  opacity: 0.7;
+  background-color: var(--bg-2);
+}
+.cta.is-press {
+  opacity: 1;
+  background-color: #d6d6d2;
+}
+.cta.is-press:hover {
+  background-color: #d6d6d2;
 }
 
 /* ───────────── masthead ───────────── */
@@ -285,7 +293,6 @@ button {
 }
 .nav a[aria-current="page"] {
   color: var(--ink);
-  border-bottom-color: var(--ink);
 }
 .nav .nav__ext {
   color: var(--ink-3);
@@ -1419,4 +1426,518 @@ button {
   .is-press { transform: none !important; }
   .ledger__row:hover .chev,
   .workrow__a:hover .chev { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v4.1 — 초간결 홈(≤100svh) · 시그니처 지형 캔버스 · 전용 기록 페이지
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── navigation: 홈 · 작업 · 기록 · 소개 · 수상 ───────────── */
+.nav {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.nav a {
+  justify-content: center;
+  padding: 0 var(--s3);
+}
+
+/* ───────────── home shell — exactly one screen ───────────── */
+body.home {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.home__main {
+  display: flex;
+  min-height: 0;
+}
+body.home .foot {
+  margin-top: 0;
+}
+body.home .foot__in {
+  min-height: 40px;
+  padding-block: 10px;
+  font-size: 11.5px;
+  gap: var(--s3) var(--s5);
+}
+.foot--home .foot__stamp {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "lead kick";
+  column-gap: clamp(var(--s7), 4vw, var(--s9));
+  padding-top: clamp(var(--s6), 6vh, var(--s9));
+  padding-bottom: clamp(var(--s6), 6vh, var(--s9));
+}
+.stage__lead {
+  grid-area: lead;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(var(--s6), 4vh, var(--s8));
+  min-width: 0;
+}
+.stage__id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+.stage__id h1 {
+  font-size: clamp(30px, 3.2vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.stage__role {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.stage__kick {
+  grid-area: kick;
+  align-self: stretch;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.kick__canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.kick__canvas.is-drag { cursor: grabbing; }
+.kick__canvas.is-peak { cursor: pointer; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--r1);
+  transition: background-color var(--t-fast) var(--ease), gap var(--t-fast) var(--ease);
+}
+.cta:hover { background: #ffffff; gap: var(--s3); }
+.cta__arrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ───────────── work page (v4.1 clean rows) ───────────── */
+.filters { border-bottom: 0; }
+.workgroup { margin-top: var(--s6); }
+.workgroup + .workgroup { margin-top: var(--s10); }
+.workgroup[hidden] { display: none; }
+.workgroup__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  border-top: 1px solid var(--line-2);
+  padding-top: var(--s4);
+  margin-bottom: var(--s3);
+}
+.workgroup + .workgroup .workgroup__head {
+  border-top: 0;
+  padding-top: 0;
+}
+.workgroup__head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.workgroup__meta {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.wrow { border-bottom: 1px solid var(--line); }
+.wrow[hidden] { display: none; }
+.wrow__a,
+.wrow__in {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 48px minmax(0, 148px) 16px;
+  grid-template-areas:
+    "no title cat fig chev"
+    "no desc  cat fig chev";
+  gap: 3px var(--s4);
+  align-items: center;
+  min-height: 86px;
+  padding: var(--s4) var(--s2) var(--s4) 0;
+}
+.wrow__a:hover { background: var(--bg-1); }
+.wrow__a:hover .chev { stroke: var(--ink); transform: translateX(3px); }
+.wrow__no { grid-area: no; font-size: 12px; color: var(--ink-3); }
+.wrow__title { grid-area: title; align-self: end; font-size: 17px; font-weight: 600; line-height: 1.32; color: var(--ink); min-width: 0; }
+.wrow__desc { grid-area: desc; align-self: start; font-size: 13px; color: var(--ink-3); line-height: 1.45; min-width: 0; }
+.wrow__cat { grid-area: cat; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.wrow__fig {
+  grid-area: fig;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 0;
+}
+.wrow__fig b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.wrow__fig span { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.wrow__chev { grid-area: chev; justify-self: end; }
+
+/* ───────────── logs page ───────────── */
+.logmonth { margin-top: var(--s8); }
+.logmonth:first-of-type .logmonth__head { border-top: 0; padding-top: 0; }
+.logmonth + .logmonth { margin-top: var(--s10); }
+.logmonth__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  border-top: 1px solid var(--line-2);
+  padding-top: var(--s4);
+  margin-bottom: var(--s2);
+}
+.logmonth + .logmonth .logmonth__head {
+  border-top: 0;
+  padding-top: 0;
+}
+.logmonth__head h2 { font-size: 15px; font-weight: 500; letter-spacing: 0.01em; }
+.logmonth__head span { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.logrow { border-bottom: 1px solid var(--line); }
+.logrow__a,
+.logrow__in {
+  display: grid;
+  grid-template-columns: 96px 56px minmax(0, 1fr) minmax(0, 220px) 16px;
+  gap: var(--s4);
+  align-items: center;
+  min-height: 66px;
+  padding: var(--s3) var(--s2) var(--s3) 0;
+}
+.logrow__a:hover { background: var(--bg-1); }
+.logrow__a:hover .chev { stroke: var(--ink); transform: translateX(3px); }
+.logrow__date { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.logrow__kind { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.logrow__title { font-size: 15px; color: var(--ink); line-height: 1.5; }
+.logrow__fig {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.logrow__chev { justify-self: end; }
+
+/* ───────────── detail pages — more air (v4.1) ───────────── */
+.pagehead { padding-top: var(--s10); padding-bottom: var(--s7); }
+.casehead { padding-bottom: var(--s8); }
+.casehead__desc { margin-bottom: var(--s7); }
+.kpis { margin-bottom: var(--s10); }
+.block { margin-bottom: var(--s12); }
+.block > h2 { margin-bottom: var(--s6); }
+.casesplit {
+  gap: clamp(var(--s8), 6vw, var(--s11));
+  margin-bottom: var(--s12);
+}
+.spec__row { padding: var(--s4) 0; grid-template-columns: 140px minmax(0, 1fr); }
+.bullets li { padding: var(--s4) 0; }
+.tl__row { padding: var(--s4) 0; }
+.casefig { margin-bottom: var(--s11); }
+.shots { margin-bottom: var(--s11); }
+.chartfig { margin-bottom: var(--s11); }
+.pager { margin-top: var(--s12); }
+
+/* ───────────── responsive v4.1 ───────────── */
+@media (max-width: 760px) {
+  .mast__in { gap: var(--s2); }
+  .brand { font-size: 15px; }
+  .nav a { min-width: 44px; padding: 0 2px; font-size: 13.5px; }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "lead"
+      "kick";
+    align-content: center;
+    row-gap: clamp(var(--s5), 5svh, var(--s8));
+    padding-top: var(--s6);
+    padding-bottom: var(--s5);
+  }
+  .stage__lead { gap: var(--s5); align-self: start; }
+  .stage__id { gap: var(--s2); }
+  .stage__id h1 { font-size: 30px; }
+  .stage__role { font-size: 14.5px; line-height: 1.5; }
+  .stage__kick { height: clamp(300px, 46svh, 430px); }
+
+  .wrow__a,
+  .wrow__in {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no title fig"
+      "no desc  desc";
+    gap: 4px var(--s3);
+    min-height: 78px;
+    padding: var(--s4) 0;
+  }
+  .wrow__no { grid-area: no; align-self: start; padding-top: 3px; }
+  .wrow__title { grid-area: title; align-self: start; font-size: 16px; }
+  .wrow__desc { grid-area: desc; align-self: start; }
+  .wrow__fig { grid-area: fig; align-self: start; }
+  .wrow__cat, .wrow__chev { display: none; }
+
+  .logmonth { margin-top: var(--s8); }
+  .logmonth + .logmonth { margin-top: var(--s10); }
+  .logrow__a,
+  .logrow__in {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date kind"
+      "title title"
+      "fig fig";
+    row-gap: 5px;
+    column-gap: var(--s3);
+    padding: var(--s4) 0;
+    min-height: 0;
+  }
+  .logrow__date { grid-area: date; }
+  .logrow__kind { grid-area: kind; text-align: right; }
+  .logrow__title { grid-area: title; }
+  .logrow__fig { grid-area: fig; text-align: left; }
+  .logrow__chev { display: none; }
+
+  .spec__row { grid-template-columns: 104px minmax(0, 1fr); }
+  .casehead__desc { margin-bottom: var(--s6); }
+}
+
+@media (max-width: 380px) {
+  .nav a { min-width: 44px; font-size: 13px; padding: 0 0; }
+  .brand { font-size: 14.5px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v4.2 — 살아 있는 모노크롬 에디토리얼: 절제된 모션
+   (ambient drift · sliding tab indicator · staggered reveal · count-up ·
+    scroll progress · hover hairline · reduced-motion 준수)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── 1. sliding tab indicator ───────────── */
+.nav {
+  position: relative;
+}
+.nav a[aria-current="page"] {
+  border-bottom-color: transparent;
+}
+.nav__ind {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: var(--ind-w, 0px);
+  background: var(--ink);
+  transform: translateX(var(--ind-x, 0px));
+  transition: transform 220ms var(--ease), width 220ms var(--ease), opacity 140ms linear;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width;
+}
+.nav__ind.is-ready {
+  opacity: 1;
+}
+.nav__ind.no-anim {
+  transition: none;
+}
+
+/* ───────────── 2. page entry reveal (staggered, CSS-only) ───────────── */
+@keyframes v42-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes v42-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.js main > * {
+  animation: v42-rise 460ms var(--ease) backwards;
+}
+.js main > *:nth-child(1) { animation-delay: 0ms; }
+.js main > *:nth-child(2) { animation-delay: 60ms; }
+.js main > *:nth-child(3) { animation-delay: 120ms; }
+.js main > *:nth-child(4) { animation-delay: 180ms; }
+.js main > *:nth-child(5) { animation-delay: 240ms; }
+.js main > *:nth-child(6) { animation-delay: 300ms; }
+.js main > *:nth-child(7) { animation-delay: 360ms; }
+.js main > *:nth-child(8) { animation-delay: 420ms; }
+.js body.home .stage__kick {
+  animation: v42-fade 640ms var(--ease) 140ms backwards;
+}
+
+.kick__canvas:focus-visible {
+  outline: 1px solid var(--line-3);
+  outline-offset: 2px;
+}
+
+/* page leave — restrained fade/slide out before navigation */
+body {
+  transition: opacity 150ms linear, transform 150ms var(--ease);
+}
+body.is-leaving {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ───────────── 3. scroll reading progress — 1px monochrome ───────────── */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 30;
+  pointer-events: none;
+}
+.progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ───────────── 4. hover — hairline brightness + micro shift ───────────── */
+.wrow,
+.logrow,
+.spec__row,
+.tl__row,
+.cap,
+.routine__row,
+.principles li,
+.kpi,
+.metric,
+.statband__cell {
+  transition: border-color 180ms var(--ease);
+}
+.wrow__title,
+.wrow__desc,
+.logrow__title,
+.logrow__date {
+  transition: transform 180ms var(--ease);
+}
+@media (hover: hover) {
+  .wrow:hover,
+  .logrow:hover {
+    border-bottom-color: var(--line-2);
+  }
+  .spec__row:hover,
+  .tl__row:hover,
+  .cap:hover,
+  .routine__row:hover,
+  .principles li:hover,
+  .kpi:hover,
+  .metric:hover,
+  .statband__cell:hover {
+    border-bottom-color: var(--line-2);
+  }
+  .spec__row:hover .spec__k,
+  .tl__row:hover .tl__date,
+  .routine__row:hover .routine__t,
+  .kpi:hover .kpi__l,
+  .metric:hover .metric__l,
+  .statband__cell:hover .statband__l {
+    color: var(--ink-2);
+  }
+  .wrow__a:hover .wrow__title,
+  .wrow__a:hover .wrow__desc {
+    transform: translateX(3px);
+  }
+  .logrow__a:hover .logrow__title,
+  .logrow__a:hover .logrow__date {
+    transform: translateX(3px);
+  }
+  .wrow__a:hover .wrow__no,
+  .logrow__a:hover .logrow__date {
+    color: var(--ink-2);
+  }
+}
+
+/* ───────────── 5. measured bars — grow once on entry ───────────── */
+.js .bars__fill {
+  transform: scaleX(0);
+  transition: transform 760ms var(--ease);
+  will-change: transform;
+}
+.bars__fill--pos { transform-origin: left center; }
+.bars__fill--neg { transform-origin: right center; }
+.js .bars.is-in .bars__fill {
+  transform: scaleX(1);
+}
+
+/* ───────────── 6. subpage lead — micro scroll parallax ───────────── */
+.pagehead h1,
+.abouthead h1,
+.casehead__title {
+  will-change: transform;
+}
+
+/* ───────────── 7. reduced motion ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .js main > *,
+  .js body.home .stage__kick {
+    animation: none !important;
+  }
+  .nav__ind,
+  body,
+  .js .bars__fill,
+  .wrow,
+  .logrow,
+  .wrow__title,
+  .wrow__desc,
+  .logrow__title {
+    transition: none !important;
+  }
+  .js .bars__fill {
+    transform: none !important;
+  }
+  body.is-leaving {
+    opacity: 1;
+    transform: none;
+  }
+  .pagehead h1,
+  .abouthead h1,
+  .casehead__title {
+    transform: none !important;
+  }
 }
